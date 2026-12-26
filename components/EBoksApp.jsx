@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { MAIL, CATEGORIES, PLUS, DESC, SHARENOTE, USER, AGE } from '@/lib/data';
 import HoloCard from '@/components/HoloCard';
 import Welcome from '@/components/Welcome';
@@ -43,7 +43,19 @@ export default function EBoksApp() {
   const [openId, setOpenId] = useState(null);
   const [walletKind, setWalletKind] = useState('id');
   const [qrTick, setQrTick] = useState(0);
+  const [passPhoto, setPassPhoto] = useState(null);
+  const photoInputRef = useRef(null);
 
+  function handlePhotoChange(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      setPassPhoto(reader.result);
+    };
+    reader.readAsDataURL(file);
+  }
   useEffect(() => {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/service-worker.js').catch(() => {});
@@ -250,13 +262,51 @@ export default function EBoksApp() {
               <HoloCard variant={isAge ? 'age' : 'id'} big className="wcbig" onClick={() => go('share')}>
                 <div className="bigcard__top"><span className="ewallet__logo" style={{ fontSize: 17 }}><span className="ewallet__box" style={{ width: 22, height: 22, fontSize: 15 }}>e</span>Boks</span></div>
                 <div className="bigcard__kind">{isAge ? 'ALDERSBEVIS' : 'E-BOKS ID'}</div>
-                <div className="bigcard__body"><span className="bigcard__photo"><Person /></span>
+             <div className="bigcard__body">
+  <span className="bigcard__photo">
+    {passPhoto ? (
+      <img
+        src={passPhoto}
+        alt="Pasfoto"
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          borderRadius: 'inherit',
+          display: 'block',
+        }}
+      />
+    ) : (
+      <Person />
+    )}
+  </span>
                   <div><div className="bigcard__name">{USER}</div><div className="bigcard__sub">{isAge ? 'Aldersbevis' : 'e-Boks ID'}</div></div>
                   {isAge && <span className="bigcard__age">{AGE}</span>}
                 </div>
               </HoloCard>
               <div className="wcrows">
-                <div className="wcrow"><div>Tilføj pasfoto<div className="wcrow__sub">Gør dit bevis klar til personlig fremvisning</div></div><Chev /></div>
+                {!passPhoto && (
+  <>
+    <input
+      ref={photoInputRef}
+      type="file"
+      accept="image/*"
+      onChange={handlePhotoChange}
+      style={{ display: 'none' }}
+    />
+    <div
+      className="wcrow"
+      style={{ cursor: 'pointer' }}
+      onClick={() => photoInputRef.current?.click()}
+    >
+      <div>
+        Tilføj pasfoto
+        <div className="wcrow__sub">Gør dit bevis klar til personlig fremvisning</div>
+      </div>
+      <Chev />
+    </div>
+  </>
+)}
                 <div className="wcrow" onClick={() => go('qr')}><div>Vis QR-kode<div className="wcrow__sub">Del dine oplysninger</div></div><Chev /></div>
               </div>
               <div className="wcremovecard"><button className="wcremove">Fjern bevis</button></div>
