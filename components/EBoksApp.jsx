@@ -259,7 +259,68 @@ export default function EBoksApp() {
           </header>
           <div className="scroll">
             <div className="wcdetail">
-              <HoloCard variant={isAge ? 'age' : 'id'} big className="wcbig" onClick={() => go('share')}>
+             <HoloCard
+  variant={isAge ? 'age' : 'id'}
+  big
+  className={'wcbig' + (isAge ? ' wcbig--age' : '')}
+  onClick={() => go('share')}
+>
+  <div className="bigcard__top">
+    <span className="ewallet__logo" style={{ fontSize: 17 }}>
+      <span
+        className="ewallet__box"
+        style={{ width: 22, height: 22, fontSize: 13 }}
+      >
+        e
+      </span>
+      Boks
+    </span>
+    {isAge ? (
+      <div className="bigcard__kind bigcard__kind--age">AGE CREDENTIAL</div>
+    ) : (
+      <div className="bigcard__kind">E-BOKS ID</div>
+    )}
+  </div>
+
+  <div className="bigcard__body">
+    <span
+      className="bigcard__photo"
+      onClick={(e) => {
+        e.stopPropagation();
+        photoInputRef.current?.click();
+      }}
+      style={{ cursor: 'pointer' }}
+    >
+      {passPhoto ? (
+        <img
+          src={passPhoto}
+          alt="Pasfoto"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            borderRadius: 'inherit',
+            display: 'block',
+          }}
+        />
+      ) : (
+        <Person />
+      )}
+    </span>
+
+    {isAge ? (
+      <div className="bigcard__age-wrap">
+        <span className="age-dot" />
+        <span className="bigcard__age">{AGE}</span>
+      </div>
+    ) : (
+      <div>
+        <div className="bigcard__name">{USER}</div>
+        <div className="bigcard__sub">e-Boks ID</div>
+      </div>
+    )}
+  </div>
+</HoloCard>
                 <div className="bigcard__top"><span className="ewallet__logo" style={{ fontSize: 17 }}><span className="ewallet__box" style={{ width: 22, height: 22, fontSize: 15 }}>e</span>Boks</span></div>
                 <div className="bigcard__kind">{isAge ? 'ALDERSBEVIS' : 'E-BOKS ID'}</div>
              <div className="bigcard__body">
