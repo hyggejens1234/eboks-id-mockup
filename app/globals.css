@@ -304,7 +304,83 @@ button{font-family:inherit;}
 .wcbig .bigcard__age{font-size:30px;}
 .wcremovecard{background:var(--surface);border-radius:13px;overflow:hidden;margin-top:14px;}
 .wcremovecard .wcremove{padding:16px 14px;margin:0;}
+/* Aldersbevis-kort (lyseblå/grøn gradient) */
+.wcbig--age {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.55 / 1;
+  color: #fff !important;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.28), transparent 42%),
+    linear-gradient(135deg, #275463 0%, #3d7483 48%, #224654 100%) !important;
+}
+
+.wcbig--age::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  right: -12%;
+  width: 72%;
+  height: 145%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.02));
+  transform: rotate(18deg);
+  border-radius: 48px;
+  pointer-events: none;
+}
+
+.bigcard__kind--age {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.wcbig--age .bigcard__photo {
+  width: 96px;
+  height: 118px;
+  border-radius: 10px;
+  background: #f3f5f6;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bigcard__age-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  padding-right: 6px;
+}
+
+.age-dot {
+  width: 6px;
+  height: 6px;
+  background: #4ade80;
+  border-radius: 50%;
+  margin-top: -24px;
+}
+
+.wcbig--age .bigcard__age {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.bigcard__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .wcrows{margin-top:16px;}
+
+
 
 /* Face ID: helt sort skærm mens den rigtige biometri kører */
 .authblack{position:absolute;inset:0;z-index:100;background:#000;}
